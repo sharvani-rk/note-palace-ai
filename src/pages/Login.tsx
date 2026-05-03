@@ -58,6 +58,9 @@ const Login = () => {
           <Button type="submit" variant="hero" className="w-full h-12 text-base shadow-glow" disabled={loading}>
             {loading ? "Logging in..." : "Login"}
           </Button>
+          <div className="text-right">
+            <Link to="/forgot-password" className="text-xs text-primary hover:underline">Forgot password?</Link>
+          </div>
           <p className="text-center text-sm text-muted-foreground">
             Don't have an account?{" "}
             <Link to="/register" className="text-primary hover:underline font-medium">Register</Link>
