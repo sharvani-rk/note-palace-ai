@@ -46,6 +46,10 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
+          is_locked: boolean
+          is_public: boolean
+          password_hash: string | null
+          share_slug: string | null
           title: string
           type: string
           updated_at: string
@@ -55,6 +59,10 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          is_locked?: boolean
+          is_public?: boolean
+          password_hash?: string | null
+          share_slug?: string | null
           title: string
           type?: string
           updated_at?: string
@@ -64,9 +72,109 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          is_locked?: boolean
+          is_public?: boolean
+          password_hash?: string | null
+          share_slug?: string | null
           title?: string
           type?: string
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      sticky_notes: {
+        Row: {
+          color: string
+          content: string | null
+          created_at: string
+          id: string
+          title: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          color?: string
+          content?: string | null
+          created_at?: string
+          id?: string
+          title?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          color?: string
+          content?: string | null
+          created_at?: string
+          id?: string
+          title?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      todos: {
+        Row: {
+          completed: boolean
+          created_at: string
+          due_date: string | null
+          id: string
+          text: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          text: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: boolean
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          text?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      uploaded_files: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          is_public: boolean
+          mime_type: string | null
+          name: string
+          size_bytes: number | null
+          storage_path: string
+          user_id: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          mime_type?: string | null
+          name: string
+          size_bytes?: number | null
+          storage_path: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          mime_type?: string | null
+          name?: string
+          size_bytes?: number | null
+          storage_path?: string
           user_id?: string
         }
         Relationships: []
