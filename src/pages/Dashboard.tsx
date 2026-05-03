@@ -141,9 +141,16 @@ const Dashboard = () => {
                 className="pl-10 bg-secondary border-border"
               />
             </div>
-            <Button variant="outline" size="icon" onClick={() => setSortAsc(!sortAsc)} className="border-border">
-              <ArrowUpDown className="w-4 h-4" />
-            </Button>
+            <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)}>
+              <SelectTrigger className="w-[200px] border-border bg-secondary">
+                <SelectValue placeholder="Sort by" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="az">A to Z</SelectItem>
+                <SelectItem value="newest">Newest to Oldest</SelectItem>
+                <SelectItem value="oldest">Oldest to Newest</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* New Project Modal */}
