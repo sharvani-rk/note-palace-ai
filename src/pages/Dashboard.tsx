@@ -2,7 +2,10 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Brain, BookOpen, Palette, Plus, LogOut, Search, FolderOpen, MoreVertical, ArrowUpDown } from "lucide-react";
+import { Brain, BookOpen, Palette, Plus, LogOut, Search, FolderOpen, MoreVertical } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+type SortOption = "az" | "newest" | "oldest";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -22,7 +25,7 @@ const Dashboard = () => {
   const { toast } = useToast();
   const [projects, setProjects] = useState<Project[]>([]);
   const [search, setSearch] = useState("");
-  const [sortAsc, setSortAsc] = useState(true);
+  const [sortBy, setSortBy] = useState<SortOption>("az");
   const [showNewProject, setShowNewProject] = useState(false);
   const [newTitle, setNewTitle] = useState("");
 
@@ -62,7 +65,11 @@ const Dashboard = () => {
 
   const filtered = projects
     .filter((p) => p.title.toLowerCase().includes(search.toLowerCase()))
-    .sort((a, b) => sortAsc ? a.title.localeCompare(b.title) : b.title.localeCompare(a.title));
+    .sort((a, b) => {
+      if (sortBy === "az") return a.title.localeCompare(b.title);
+      if (sortBy === "newest") return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+      return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+    });
 
   const typeColors: Record<string, string> = {
     notebook: "bg-primary/20 text-primary",
@@ -134,9 +141,16 @@ const Dashboard = () => {
                 className="pl-10 bg-secondary border-border"
               />
             </div>
-            <Button variant="outline" size="icon" onClick={() => setSortAsc(!sortAsc)} className="border-border">
-              <ArrowUpDown className="w-4 h-4" />
-            </Button>
+            <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)}>
+              <SelectTrigger className="w-[200px] border-border bg-secondary">
+                <SelectValue placeholder="Sort by" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="az">A to Z</SelectItem>
+                <SelectItem value="newest">Newest to Oldest</SelectItem>
+                <SelectItem value="oldest">Oldest to Newest</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* New Project Modal */}
