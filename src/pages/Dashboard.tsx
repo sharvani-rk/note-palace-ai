@@ -65,7 +65,11 @@ const Dashboard = () => {
 
   const filtered = projects
     .filter((p) => p.title.toLowerCase().includes(search.toLowerCase()))
-    .sort((a, b) => sortAsc ? a.title.localeCompare(b.title) : b.title.localeCompare(a.title));
+    .sort((a, b) => {
+      if (sortBy === "az") return a.title.localeCompare(b.title);
+      if (sortBy === "newest") return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+      return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+    });
 
   const typeColors: Record<string, string> = {
     notebook: "bg-primary/20 text-primary",
