@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 
 interface FileRow { id: string; name: string; storage_path: string; mime_type: string | null; size_bytes: number | null; category: string; is_public: boolean; }
 
-export default function UploadPdfs({ category = "pdf", title = "Upload PDFs", accept = "application/pdf" }: { category?: string; title?: string; accept?: string }) {
+export default function UploadPdfs({ category = "pdf", title = "Notes / PDF to Video", accept = "application/pdf,video/*" }: { category?: string; title?: string; accept?: string }) {
   const { user } = useAuth();
   const { toast } = useToast();
   const [files, setFiles] = useState<FileRow[]>([]);
