@@ -121,10 +121,38 @@ const Learn = () => {
         </div>
 
         <div className="border-t border-border px-4 py-4 glass">
-          <div className="max-w-3xl mx-auto flex gap-3">
-            <Input placeholder="Ask anything..." value={input} onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && send()} className="bg-secondary border-border flex-1" disabled={streaming} />
-            <Button variant="hero" size="icon" onClick={send} disabled={!input.trim() || streaming}><Send className="w-4 h-4" /></Button>
+          <div className="max-w-3xl mx-auto space-y-2">
+            {attachments.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {attachments.map((a, i) => (
+                  <div key={i} className="flex items-center gap-2 bg-secondary border border-border rounded-lg px-2 py-1 text-xs">
+                    <Paperclip className="w-3 h-3 text-primary" />
+                    <span className="max-w-[160px] truncate">{a.name}</span>
+                    <button onClick={() => setAttachments((arr) => arr.filter((_, idx) => idx !== i))}
+                      className="text-muted-foreground hover:text-destructive">
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="flex gap-2">
+              <input ref={fileInputRef} type="file" multiple className="hidden"
+                accept="image/*,application/pdf,.doc,.docx,.txt,.md,.ppt,.pptx,.xls,.xlsx"
+                onChange={(e) => handleFiles(e.target.files)} />
+              <Button variant="ghost" size="icon" onClick={() => fileInputRef.current?.click()}
+                disabled={uploading || streaming} title="Attach files or photos">
+                <Plus className="w-5 h-5" />
+              </Button>
+              <Input placeholder={uploading ? "Uploading..." : "Ask anything..."} value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && send()}
+                className="bg-secondary border-border flex-1" disabled={streaming} />
+              <Button variant="hero" size="icon" onClick={send}
+                disabled={(!input.trim() && attachments.length === 0) || streaming}>
+                <Send className="w-4 h-4" />
+              </Button>
+            </div>
           </div>
         </div>
       </div>
