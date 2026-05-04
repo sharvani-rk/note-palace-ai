@@ -18,7 +18,7 @@ const items = [
   { title: "Image Generator", url: "/image-gen", icon: ImageIcon },
   { title: "Sticky Notes", url: "/sticky", icon: StickyNote },
   { title: "To-Do List", url: "/todos", icon: ListTodo },
-  { title: "Upload PDFs", url: "/pdfs", icon: FileUp },
+  { title: "Notes / PDF to Video", url: "/pdfs", icon: FileUp },
   { title: "Video to Notes", url: "/video-notes", icon: Video },
 ];
 
