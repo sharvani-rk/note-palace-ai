@@ -51,9 +51,8 @@ const Learn = () => {
       ? "\n\n[Attachments]\n" + attachments.map((a) => `- ${a.name}: ${a.url}`).join("\n")
       : "";
     const userMsg: Message = { role: "user", content: (input.trim() || "(see attachments)") + attText };
-    const userMsg: Message = { role: "user", content: input.trim() };
     const next = [...messages, userMsg];
-    setMessages(next); setInput(""); setStreaming(true);
+    setMessages(next); setInput(""); setAttachments([]); setStreaming(true);
     setMessages((m) => [...m, { role: "assistant", content: "" }]);
 
     try {
