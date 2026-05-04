@@ -28,7 +28,7 @@ export function AppSidebar() {
   const { pathname } = useLocation();
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="offcanvas">
       <SidebarHeader className="border-b border-border">
         <div className="flex items-center gap-2 px-2 py-3">
           <div className="w-8 h-8 rounded-lg bg-hero-gradient flex items-center justify-center shadow-glow flex-shrink-0">
