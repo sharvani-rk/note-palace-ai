@@ -12,17 +12,45 @@ interface Message { role: "user" | "assistant"; content: string; }
 
 const Learn = () => {
   const { toast } = useToast();
+  const { user } = useAuth();
   const [messages, setMessages] = useState<Message[]>([
-    { role: "assistant", content: "👋 Hi! I'm your AI study assistant. Ask me anything — explain concepts, solve problems, generate summaries, or create flashcards." },
+    { role: "assistant", content: "👋 Hi! I'm your AI study assistant. Ask me anything — explain concepts, solve problems, generate summaries, or create flashcards. You can also attach docs, PDFs, or photos using the + button." },
   ]);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
+  const [attachments, setAttachments] = useState<Attachment[]>([]);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages]);
 
+  const handleFiles = async (files: FileList | null) => {
+    if (!files || !user) return;
+    setUploading(true);
+    try {
+      const newAtts: Attachment[] = [];
+      for (const f of Array.from(files)) {
+        const path = `${user.id}/chat/${Date.now()}-${f.name}`;
+        const { error } = await supabase.storage.from("user-files").upload(path, f);
+        if (error) { toast({ title: "Upload failed", description: error.message, variant: "destructive" }); continue; }
+        const { data } = supabase.storage.from("user-files").getPublicUrl(path);
+        newAtts.push({ name: f.name, url: data.publicUrl, type: f.type });
+      }
+      setAttachments((a) => [...a, ...newAtts]);
+      if (newAtts.length) toast({ title: `Attached ${newAtts.length} file(s)` });
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
+
   const send = async () => {
-    if (!input.trim() || streaming) return;
+    if ((!input.trim() && attachments.length === 0) || streaming) return;
+    const attText = attachments.length
+      ? "\n\n[Attachments]\n" + attachments.map((a) => `- ${a.name}: ${a.url}`).join("\n")
+      : "";
+    const userMsg: Message = { role: "user", content: (input.trim() || "(see attachments)") + attText };
     const userMsg: Message = { role: "user", content: input.trim() };
     const next = [...messages, userMsg];
     setMessages(next); setInput(""); setStreaming(true);
